@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Data Center Atlas — Karishma Nair, DPI 851M Midterm</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root{
+    --ink:#1c1a17; --paper:#faf8f3; --rule:#d8d2c4; --muted:#5c564a;
+    --operating:#2e6b34; --proposed:#c07a10; --approved:#1f6fc5; --cancelled:#a33327; --other:#8a8578;
+    --backlash:#8c2f39; --accent:#7a1f2b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 64px}
+  header{border-bottom:3px double var(--ink);padding:44px 0 22px;margin-bottom:8px}
+  .kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-size:52px;line-height:1.05;margin:0 0 12px;font-weight:700}
+  .byline{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:var(--muted);margin:0 0 16px}
+  .lede{font-size:19px;line-height:1.6;margin:0;max-width:46em}
+  section{padding:30px 0 8px;border-bottom:1px solid var(--rule)}
+  h2{font-size:30px;margin:0 0 6px;line-height:1.15}
+  .secnote{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  p.narr{font-size:16.5px;max-width:48em}
+  .map{height:520px;border:1px solid var(--ink);background:#e9e6dd}
+  .map.small{height:460px}
+  .controls{font-family:Helvetica,Arial,sans-serif;font-size:13.5px;margin:10px 0}
+  .legend{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;margin:8px 0 4px}
+  .legend span{display:inline-block;margin-right:14px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid rgba(0,0,0,.35)}
+  .caption{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table{border-collapse:collapse;font-family:Helvetica,Arial,sans-serif;font-size:13.5px;margin:14px 0}
+  th,td{border-bottom:1px solid var(--rule);padding:5px 14px 5px 0;text-align:left}
+  th{border-bottom:2px solid var(--ink)}
+  td.num,th.num{text-align:right}
+  .cols{display:flex;gap:34px;flex-wrap:wrap}
+  .cols>div{flex:1 1 300px}
+  .placeholder{border:2px dashed var(--accent);background:#f3ece2;padding:34px 22px;text-align:center;font-family:Helvetica,Arial,sans-serif;color:var(--accent);font-size:15px;margin:14px 0}
+  .chartbox{border:1px solid var(--rule);background:#fff;padding:18px 18px 8px;margin:14px 0}
+  .charttitle{font-family:Helvetica,Arial,sans-serif;font-size:14px;font-weight:700;margin:0 0 4px}
+  .chartsub{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  ol.steps{font-size:16.5px;max-width:48em;padding-left:22px}
+  ol.steps li{margin-bottom:12px}
+  .sources{font-size:15px;max-width:48em}
+  .sources li{margin-bottom:9px}
+  footer{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:var(--muted);padding-top:18px}
+  a{color:var(--approved)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">DPI 851M · Data and Information Visualization · Midterm</p>
+  <h1>U.S. Data Center Atlas</h1>
+  <p class="byline">Karishma Nair — DPI 851M Midterm</p>
+  <p class="lede">The United States now hosts a large installed base of data centers, concentrated in a handful of counties — and an even larger pipeline of proposed projects behind it. The newest feature of the landscape is political: after years in which local policy mostly welcomed these facilities, hundreds of towns and counties have moved in just the last two years to pause, restrict, or ban them. This atlas maps all three stories: what is built, what is coming, and where communities are saying no.</p>
+</header>
+
+<section id="installed">
+  <h2>1 · The installed base and the pipeline</h2>
+  <p class="secnote">All 1,733 facilities in the FracTracker Alliance database, coloured by status. Source: FracTracker Alliance (accessed November 2026).</p>
+  <div id="map1" class="map"></div>
+  <div class="controls">
+    <label><input type="checkbox" id="opOnly"> Show operating facilities only</label>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--operating)"></i>Operating</span>
+      <span><i class="dot" style="background:var(--proposed)"></i>Proposed</span>
+      <span><i class="dot" style="background:var(--approved)"></i>Approved / under construction</span>
+      <span><i class="dot" style="background:var(--cancelled)"></i>Cancelled / suspended</span>
+      <span><i class="dot" style="background:var(--other)"></i>Other</span>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <p class="narr">The geography of American computing is strikingly concentrated. Virginia alone accounts for 466 of the 1,733 facilities in this dataset — more than a quarter — and a single county, Loudoun County in Northern Virginia, holds 192. Texas (230) and Georgia (187) follow, so three states contain just over half of everything mapped here. The second story is how much of this landscape does not yet exist: 536 facilities are operating, against 779 formally proposed, with more approved or under construction. The pipeline, in other words, is larger than the installed base — which is precisely why the fights in the sections below are happening now, before the concrete is poured.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>State</th><th class="num">Facilities</th></tr>
+        <tr><td>Virginia</td><td class="num">466</td></tr>
+        <tr><td>Texas</td><td class="num">230</td></tr>
+        <tr><td>Georgia</td><td class="num">187</td></tr>
+        <tr><td>Pennsylvania</td><td class="num">111</td></tr>
+        <tr><td>Ohio</td><td class="num">67</td></tr>
+        <tr><td>California</td><td class="num">47</td></tr>
+        <tr><td>Indiana</td><td class="num">44</td></tr>
+        <tr><td>Illinois</td><td class="num">41</td></tr>
+        <tr><td>New York</td><td class="num">36</td></tr>
+        <tr><td>Missouri</td><td class="num">35</td></tr>
+      </table>
+      <p class="caption">Counts from the FracTracker Alliance dataset as downloaded. The dataset tracks proposals closely and is still adding operating sites, so it is not a census of all U.S. data centers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="energy">
+  <h2>2 · Energy demand</h2>
+  <p class="secnote">Electricity consumption by U.S. data centers, Lawrence Berkeley National Laboratory estimates.</p>
+  <!-- Datawrapper chart: U.S. data center electricity use (chart fmJh0, published 23 Nov 2026) -->
+  <iframe title="U.S. data center electricity use is climbing steeply" aria-label="Line chart" id="datawrapper-chart-fmJh0" src="https://datawrapper.dwcdn.net/fmJh0/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="452" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
+  <p class="narr">Data centers have become one of the fastest-growing sources of electricity demand in the United States. Lawrence Berkeley National Laboratory estimates that consumption was roughly flat at about 58 TWh in 2014, rose to 76 TWh by 2018 — 1.9% of national electricity use — and then more than doubled to 176 TWh in 2023, or 4.4% of all U.S. electricity. The laboratory's scenarios for 2028 span 325 to 580 TWh, between 6.7% and 12.0% of projected national consumption. That range is wide because the build-out's pace is genuinely uncertain — but even its low end would make data centers one of the largest single demand categories on the grid.</p>
+</section>
+
+<section id="backlash">
+  <h2>3 · Backlash next door</h2>
+  <p class="secnote">Local restriction policies in the Data Center Policy Database, and the years in which local action took off.</p>
+  <div id="map2" class="map small"></div>
+  <p class="caption">Circles are plotted at state level (positioned at the centre of each state's facilities in the FracTracker data) and sized by the number of local restriction policies — moratoria, bans, zoning, land-use, setback and size rules — recorded in that state: 495 policies across 47 states. The policy database does not publish coordinates for individual ordinances, so this map shows the state pattern, not town-by-town locations.</p>
+  <div class="chartbox">
+    <p class="charttitle">Local restriction policies, by year of last recorded action</p>
+    <p class="chartsub">Local (city, town, township, county) policies in the restriction subset of the Data Center Policy Database. 2026 is a partial year in a database still being updated.</p>
+    <svg viewBox="0 0 720 260" width="100%" role="img" aria-label="Bar chart of local restriction policies per year">
+      <!-- baseline y=210, scale: 391 -> 180px -->
+      <line x1="60" y1="210" x2="700" y2="210" stroke="#1c1a17" stroke-width="1.5"/>
+      <!-- bars: years 2019..2026, slot width 80, bar width 46, x start 77 -->
+      <g fill="#8c2f39" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle">
+        <rect x="77"  y="209.5" width="46" height="0.5"/><text x="100" y="196" fill="#1c1a17">1</text><text x="100" y="230" fill="#5c564a">2019</text>
+        <rect x="157" y="209.5" width="46" height="0.5"/><text x="180" y="196" fill="#1c1a17">1</text><text x="180" y="230" fill="#5c564a">2020</text>
+        <rect x="237" y="209" width="46" height="1"/><text x="260" y="196" fill="#1c1a17">2</text><text x="260" y="230" fill="#5c564a">2021</text>
+        <rect x="317" y="207.7" width="46" height="2.3"/><text x="340" y="196" fill="#1c1a17">5</text><text x="340" y="230" fill="#5c564a">2022</text>
+        <rect x="397" y="206.8" width="46" height="3.2"/><text x="420" y="196" fill="#1c1a17">7</text><text x="420" y="230" fill="#5c564a">2023</text>
+        <rect x="477" y="204" width="46" height="6"/><text x="500" y="192" fill="#1c1a17">13</text><text x="500" y="230" fill="#5c564a">2024</text>
+        <rect x="557" y="177.3" width="46" height="32.7"/><text x="580" y="165" fill="#1c1a17">71</text><text x="580" y="230" fill="#5c564a">2025</text>
+        <rect x="637" y="30" width="46" height="180"/><text x="660" y="18" fill="#1c1a17">391</text><text x="660" y="230" fill="#5c564a">2026</text>
+      </g>
+    </svg>
+    <p class="caption">Counts computed from data/data-center-policy-database.csv (local level, restriction mechanisms, by last_action_date).</p>
+  </div>
+  <p class="narr">For most of the past decade, local data center policy barely existed. In the policy database, years before 2024 never saw more than 52 policies at any level of government reach a recorded action in a single year. Then the curve bends sharply: 273 policies carry a 2025 action date, and 962 carry one in 2026 — two-thirds of the entire database moved in the last two years. The local restriction chart tells the same story at town and county level, rising from a handful of actions a year to 391 in 2026. The backlash is not a slow accumulation of grievances; it is a wave that arrived with the current building boom.</p>
+</section>
+
+<section id="restrictions">
+  <h2>4 · Local restrictions</h2>
+  <p class="secnote">Where restriction policies cluster, and the tools local and state governments are using.</p>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th>State</th><th class="num">Restriction policies</th></tr>
+        <tr><td>Virginia</td><td class="num">60</td></tr>
+        <tr><td>Michigan</td><td class="num">54</td></tr>
+        <tr><td>Ohio</td><td class="num">34</td></tr>
+        <tr><td>North Carolina</td><td class="num">34</td></tr>
+        <tr><td>Wisconsin</td><td class="num">32</td></tr>
+        <tr><td>Indiana</td><td class="num">26</td></tr>
+        <tr><td>Illinois</td><td class="num">25</td></tr>
+        <tr><td>Pennsylvania</td><td class="num">24</td></tr>
+        <tr><td>Georgia</td><td class="num">24</td></tr>
+        <tr><td>Tennessee</td><td class="num">24</td></tr>
+      </table>
+      <p class="caption">Restriction policies (moratorium, ban, zoning, land-use, setback or size mechanisms) at all levels of government, by state, from the Data Center Policy Database.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Mechanism</th><th class="num">Policies mentioning it</th></tr>
+        <tr><td>Transparency</td><td class="num">449</td></tr>
+        <tr><td>Tax exemption changes</td><td class="num">422</td></tr>
+        <tr><td>Moratorium</td><td class="num">419</td></tr>
+        <tr><td>Zoning</td><td class="num">217</td></tr>
+        <tr><td>Land use</td><td class="num">114</td></tr>
+        <tr><td>Ban</td><td class="num">32</td></tr>
+        <tr><td>Setback</td><td class="num">15</td></tr>
+        <tr><td>Size limits</td><td class="num">9</td></tr>
+      </table>
+      <p class="caption">Mechanism mentions across all 1,801 policies in the database; a policy can use several mechanisms and is counted under each.</p>
+    </div>
+  </div>
+  <!-- Flourish treemap: local restrictions by type and state (built from flourish-treemap-policy.csv) -->
+  <div class="flourish-embed flourish-chart" data-src="visualisation/31066216"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31066216/thumbnail" width="100%" alt="Treemap of U.S. local data center restrictions by type and state" /></noscript></div>
+  <p class="caption">Local restriction policies by type and state (495 policies). Source: Data Center Policy Database (DIGS Lab, University of Virginia), author's grouping.</p>
+  <p class="narr">Restrictions cluster where the building is — Virginia and Michigan lead — but the toolkit is broader than the word "ban" suggests. Outright bans are rare, with 32 policies. The workhorses are moratoria, which pause new approvals while rules are rewritten; zoning and land-use changes, which remove data centers as a by-right use; and, at state level, transparency requirements and changes to the tax exemptions that once lured projects in. Read together, the pattern is less a revolt than a renegotiation: communities that once competed to host data centers are now writing conditions — about power, water, noise and disclosure — before they say yes.</p>
+</section>
+
+<section id="how">
+  <h2>5 · How this site was built</h2>
+  <ol class="steps">
+    <li><strong>Data first, checked by hand.</strong> The two course datasets — the FracTracker Alliance facility database and the Data Center Policy Database — were downloaded in full, and every headline number on this page was recomputed from the raw files rather than copied from a summary. Where the live databases had grown past the versions described in class, that is noted on the page.</li>
+    <li><strong>Built with AI coding tools, edited by a person.</strong> The site's code — an interactive map of all 1,733 facilities, a state-level map of restriction policies, and the charts — was generated with an AI coding assistant working from the prepared data, then reviewed, corrected and rewritten section by section. The analysis and wording are the author's.</li>
+    <li><strong>Charts made in the tools, from prepared data.</strong> The energy-demand line chart was built in Datawrapper and the restrictions treemap in Flourish, each from a small purpose-made CSV (verified LBNL figures for the line chart; local policies grouped into moratorium, zoning and ban categories for the treemap), and embedded here once published.</li>
+  </ol>
+</section>
+
+<section id="sources">
+  <h2>Data sources</h2>
+  <ul class="sources">
+    <li>FracTracker Alliance, <em>National Data Center Map / U.S. Data Centers Tracker</em> — facility locations, statuses and operators. Accessed November 2026 via <a href="https://fractracker.org/data-centers/">fractracker.org/data-centers</a>.</li>
+    <li>The Data Center Policy Database, DIGS Lab, University of Virginia — policy records, mechanisms and action dates. <a href="https://datacenterpolicy.com">datacenterpolicy.com</a>; Bridges et al. (2026), doi: <a href="https://doi.org/10.17613/PVSTG-4A775">10.17613/PVSTG-4A775</a>.</li>
+    <li>Lawrence Berkeley National Laboratory, <em>2024 United States Data Center Energy Usage Report</em> (LBNL-2001637), U.S. Department of Energy, December 2024 — all electricity figures in Section 2. <a href="https://eta.lbl.gov/publications/2024-united-states-data-center-energy">eta.lbl.gov/publications/2024-united-states-data-center-energy</a>.</li>
+    <li>Basemap: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, rendered with Leaflet.</li>
+  </ul>
+  <footer>U.S. Data Center Atlas — Karishma Nair, DPI 851M midterm. Data as downloaded November 2026; both source databases are updated continuously, so counts will drift over time.</footer>
+</section>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var COLORS = {"Operating":"#2e6b34","Proposed":"#c07a10","Approved / under construction":"#1f6fc5","Cancelled / suspended":"#a33327","Other":"#8a8578"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+var map1 = L.map('map1',{preferCanvas:true}).setView([39.5,-98.35],4);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map1);
+var allLayer = L.layerGroup(), opLayer = L.layerGroup();
+fetch('facilities.json').then(function(r){return r.json();}).then(function(facs){
+  facs.forEach(function(f){
+    var m = L.circleMarker([f.lat,f.lon],{radius:4,color:COLORS[f.g]||COLORS.Other,weight:1,fillColor:COLORS[f.g]||COLORS.Other,fillOpacity:0.75});
+    m.bindPopup('<strong>'+esc(f.n||'Unnamed facility')+'</strong><br>'+esc(f.c)+', '+esc(f.s)+(f.co?' · '+esc(f.co)+' County':'')+'<br>Status: '+esc(f.st)+(f.o?'<br>Operator: '+esc(f.o):''));
+    allLayer.addLayer(m);
+    if(f.g==='Operating'){ opLayer.addLayer(L.circleMarker([f.lat,f.lon],{radius:4,color:COLORS.Operating,weight:1,fillColor:COLORS.Operating,fillOpacity:0.75}).bindPopup(m.getPopup().getContent())); }
+  });
+  allLayer.addTo(map1);
+});
+document.getElementById('opOnly').addEventListener('change',function(e){
+  if(e.target.checked){ map1.removeLayer(allLayer); opLayer.addTo(map1); }
+  else { map1.removeLayer(opLayer); allLayer.addTo(map1); }
+});
+
+var map2 = L.map('map2',{preferCanvas:true}).setView([39.5,-98.35],4);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map2);
+fetch('backlash.json').then(function(r){return r.json();}).then(function(states){
+  states.forEach(function(s){
+    L.circle([s.lat,s.lon],{radius:Math.sqrt(s.n)*26000,color:'#8c2f39',weight:1,fillColor:'#8c2f39',fillOpacity:0.45})
+      .bindPopup('<strong>'+esc(s.state)+'</strong><br>'+s.n+' local restriction policies')
+      .addTo(map2);
+  });
+});
+</script>
+</body>
+</html>
