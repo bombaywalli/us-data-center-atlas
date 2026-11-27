@@ -21,6 +21,7 @@
   .lede{font-size:19px;line-height:1.6;margin:0;max-width:46em}
   section{padding:30px 0 8px;border-bottom:1px solid var(--rule)}
   h2{font-size:30px;margin:0 0 6px;line-height:1.15}
+  h3{font-family:Georgia,\'Times New Roman\',serif;font-size:21px;margin:26px 0 6px}
   .secnote{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;color:var(--muted);margin:0 0 14px}
   p.narr{font-size:16.5px;max-width:48em}
   .map{height:520px;border:1px solid var(--ink);background:#e9e6dd}
@@ -57,7 +58,7 @@
 </header>
 
 <section id="installed">
-  <h2>1 · The installed base and the pipeline</h2>
+  <h2>1 · Operating data centers</h2>
   <p class="secnote">All 1,733 facilities in the FracTracker Alliance database, coloured by status. Source: FracTracker Alliance (accessed November 2026).</p>
   <div id="map1" class="map"></div>
   <div class="controls">
@@ -91,46 +92,15 @@
       <p class="caption">Counts from the FracTracker Alliance dataset as downloaded. The dataset tracks proposals closely and is still adding operating sites, so it is not a census of all U.S. data centers.</p>
     </div>
   </div>
-</section>
-
-<section id="energy">
-  <h2>2 · Energy demand</h2>
+  <h3>Energy demand</h3>
   <p class="secnote">Electricity consumption by U.S. data centers, Lawrence Berkeley National Laboratory estimates.</p>
   <!-- Datawrapper chart: U.S. data center electricity use (chart fmJh0, published 23 Nov 2026) -->
   <iframe title="U.S. data center electricity use is climbing steeply" aria-label="Line chart" id="datawrapper-chart-fmJh0" src="https://datawrapper.dwcdn.net/fmJh0/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="452" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener("message",function(e){if(e.data["datawrapper-height"]!==void 0){var t=document.querySelectorAll("iframe");for(var n in e.data["datawrapper-height"])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data["datawrapper-height"][n]+"px";i.style.height=a}}})}e()})();</script>
   <p class="narr">Data centers have become one of the fastest-growing sources of electricity demand in the United States. Lawrence Berkeley National Laboratory estimates that consumption was roughly flat at about 58 TWh in 2014, rose to 76 TWh by 2018 — 1.9% of national electricity use — and then more than doubled to 176 TWh in 2023, or 4.4% of all U.S. electricity. The laboratory's scenarios for 2028 span 325 to 580 TWh, between 6.7% and 12.0% of projected national consumption. That range is wide because the build-out's pace is genuinely uncertain — but even its low end would make data centers one of the largest single demand categories on the grid.</p>
 </section>
 
-<section id="backlash">
-  <h2>3 · Backlash next door</h2>
-  <p class="secnote">Local restriction policies in the Data Center Policy Database, and the years in which local action took off.</p>
-  <div id="map2" class="map small"></div>
-  <p class="caption">Circles are plotted at state level (positioned at the centre of each state's facilities in the FracTracker data) and sized by the number of local restriction policies — moratoria, bans, zoning, land-use, setback and size rules — recorded in that state: 495 policies across 47 states. The policy database does not publish coordinates for individual ordinances, so this map shows the state pattern, not town-by-town locations.</p>
-  <div class="chartbox">
-    <p class="charttitle">Local restriction policies, by year of last recorded action</p>
-    <p class="chartsub">Local (city, town, township, county) policies in the restriction subset of the Data Center Policy Database. 2026 is a partial year in a database still being updated.</p>
-    <svg viewBox="0 0 720 260" width="100%" role="img" aria-label="Bar chart of local restriction policies per year">
-      <!-- baseline y=210, scale: 391 -> 180px -->
-      <line x1="60" y1="210" x2="700" y2="210" stroke="#1c1a17" stroke-width="1.5"/>
-      <!-- bars: years 2019..2026, slot width 80, bar width 46, x start 77 -->
-      <g fill="#8c2f39" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle">
-        <rect x="77"  y="209.5" width="46" height="0.5"/><text x="100" y="196" fill="#1c1a17">1</text><text x="100" y="230" fill="#5c564a">2019</text>
-        <rect x="157" y="209.5" width="46" height="0.5"/><text x="180" y="196" fill="#1c1a17">1</text><text x="180" y="230" fill="#5c564a">2020</text>
-        <rect x="237" y="209" width="46" height="1"/><text x="260" y="196" fill="#1c1a17">2</text><text x="260" y="230" fill="#5c564a">2021</text>
-        <rect x="317" y="207.7" width="46" height="2.3"/><text x="340" y="196" fill="#1c1a17">5</text><text x="340" y="230" fill="#5c564a">2022</text>
-        <rect x="397" y="206.8" width="46" height="3.2"/><text x="420" y="196" fill="#1c1a17">7</text><text x="420" y="230" fill="#5c564a">2023</text>
-        <rect x="477" y="204" width="46" height="6"/><text x="500" y="192" fill="#1c1a17">13</text><text x="500" y="230" fill="#5c564a">2024</text>
-        <rect x="557" y="177.3" width="46" height="32.7"/><text x="580" y="165" fill="#1c1a17">71</text><text x="580" y="230" fill="#5c564a">2025</text>
-        <rect x="637" y="30" width="46" height="180"/><text x="660" y="18" fill="#1c1a17">391</text><text x="660" y="230" fill="#5c564a">2026</text>
-      </g>
-    </svg>
-    <p class="caption">Counts computed from data/data-center-policy-database.csv (local level, restriction mechanisms, by last_action_date).</p>
-  </div>
-  <p class="narr">For most of the past decade, local data center policy barely existed. In the policy database, years before 2024 never saw more than 52 policies at any level of government reach a recorded action in a single year. Then the curve bends sharply: 273 policies carry a 2025 action date, and 962 carry one in 2026 — two-thirds of the entire database moved in the last two years. The local restriction chart tells the same story at town and county level, rising from a handful of actions a year to 391 in 2026. The backlash is not a slow accumulation of grievances; it is a wave that arrived with the current building boom.</p>
-</section>
-
 <section id="restrictions">
-  <h2>4 · Local restrictions</h2>
+  <h2>2 · Local restrictions</h2>
   <p class="secnote">Where restriction policies cluster, and the tools local and state governments are using.</p>
   <div class="cols">
     <div>
@@ -170,8 +140,36 @@
   <p class="narr">Restrictions cluster where the building is — Virginia and Michigan lead — but the toolkit is broader than the word "ban" suggests. Outright bans are rare, with 32 policies. The workhorses are moratoria, which pause new approvals while rules are rewritten; zoning and land-use changes, which remove data centers as a by-right use; and, at state level, transparency requirements and changes to the tax exemptions that once lured projects in. Read together, the pattern is less a revolt than a renegotiation: communities that once competed to host data centers are now writing conditions — about power, water, noise and disclosure — before they say yes.</p>
 </section>
 
+<section id="backlash">
+  <h2>3 · Backlash next door</h2>
+  <p class="secnote">Local restriction policies in the Data Center Policy Database, and the years in which local action took off.</p>
+  <div id="map2" class="map small"></div>
+  <p class="caption">Circles are plotted at state level (positioned at the centre of each state's facilities in the FracTracker data) and sized by the number of local restriction policies — moratoria, bans, zoning, land-use, setback and size rules — recorded in that state: 495 policies across 47 states. The policy database does not publish coordinates for individual ordinances, so this map shows the state pattern, not town-by-town locations.</p>
+  <div class="chartbox">
+    <p class="charttitle">Local restriction policies, by year of last recorded action</p>
+    <p class="chartsub">Local (city, town, township, county) policies in the restriction subset of the Data Center Policy Database. 2026 is a partial year in a database still being updated.</p>
+    <svg viewBox="0 0 720 260" width="100%" role="img" aria-label="Bar chart of local restriction policies per year">
+      <!-- baseline y=210, scale: 391 -> 180px -->
+      <line x1="60" y1="210" x2="700" y2="210" stroke="#1c1a17" stroke-width="1.5"/>
+      <!-- bars: years 2019..2026, slot width 80, bar width 46, x start 77 -->
+      <g fill="#8c2f39" font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle">
+        <rect x="77"  y="209.5" width="46" height="0.5"/><text x="100" y="196" fill="#1c1a17">1</text><text x="100" y="230" fill="#5c564a">2019</text>
+        <rect x="157" y="209.5" width="46" height="0.5"/><text x="180" y="196" fill="#1c1a17">1</text><text x="180" y="230" fill="#5c564a">2020</text>
+        <rect x="237" y="209" width="46" height="1"/><text x="260" y="196" fill="#1c1a17">2</text><text x="260" y="230" fill="#5c564a">2021</text>
+        <rect x="317" y="207.7" width="46" height="2.3"/><text x="340" y="196" fill="#1c1a17">5</text><text x="340" y="230" fill="#5c564a">2022</text>
+        <rect x="397" y="206.8" width="46" height="3.2"/><text x="420" y="196" fill="#1c1a17">7</text><text x="420" y="230" fill="#5c564a">2023</text>
+        <rect x="477" y="204" width="46" height="6"/><text x="500" y="192" fill="#1c1a17">13</text><text x="500" y="230" fill="#5c564a">2024</text>
+        <rect x="557" y="177.3" width="46" height="32.7"/><text x="580" y="165" fill="#1c1a17">71</text><text x="580" y="230" fill="#5c564a">2025</text>
+        <rect x="637" y="30" width="46" height="180"/><text x="660" y="18" fill="#1c1a17">391</text><text x="660" y="230" fill="#5c564a">2026</text>
+      </g>
+    </svg>
+    <p class="caption">Counts computed from data/data-center-policy-database.csv (local level, restriction mechanisms, by last_action_date).</p>
+  </div>
+  <p class="narr">For most of the past decade, local data center policy barely existed. In the policy database, years before 2024 never saw more than 52 policies at any level of government reach a recorded action in a single year. Then the curve bends sharply: 273 policies carry a 2025 action date, and 962 carry one in 2026 — two-thirds of the entire database moved in the last two years. The local restriction chart tells the same story at town and county level, rising from a handful of actions a year to 391 in 2026. The backlash is not a slow accumulation of grievances; it is a wave that arrived with the current building boom.</p>
+</section>
+
 <section id="how">
-  <h2>5 · How this site was built</h2>
+  <h2>4 · How Claude built this site</h2>
   <ol class="steps">
     <li><strong>Data first, checked by hand.</strong> The two course datasets — the FracTracker Alliance facility database and the Data Center Policy Database — were downloaded in full, and every headline number on this page was recomputed from the raw files rather than copied from a summary. Where the live databases had grown past the versions described in class, that is noted on the page.</li>
     <li><strong>Built with AI coding tools, edited by a person.</strong> The site's code — an interactive map of all 1,733 facilities, a state-level map of restriction policies, and the charts — was generated with an AI coding assistant working from the prepared data, then reviewed, corrected and rewritten section by section. The analysis and wording are the author's.</li>
